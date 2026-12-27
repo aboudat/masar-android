@@ -7,7 +7,7 @@ The main use is **off-roading in the sand dunes around Riyadh**, with hiking sec
 - Needs JDK 17+ (21 used) and the Android SDK (compileSdk 35, build-tools 35).
 - Create `local.properties` with `sdk.dir=<path to Android SDK>` (it is gitignored).
 - Bash: `JAVA_HOME=<jdk> ./gradlew testReleaseUnitTest assembleRelease`
-- Output: `app/build/outputs/apk/release/app-release.apk`. Copy it to `Masar-X.Y.apk` and attach it to a GitHub release (APKs aren't committed).
+- Output: `app/build/outputs/apk/release/masar-tracker-vX.Y.apk` (named by app/build.gradle; naming rule is `<app>-v<version>.apk`). Attach it to a GitHub release (APKs aren't committed).
 - Signing: `masar-release.jks` is committed on purpose (alias masar, password masar1234). Builds from any PC then install as updates over each other. Keep the repo private.
 
 ## Layout (app/src/main/java/com/masar/tracker)

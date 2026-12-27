@@ -46,3 +46,10 @@ dependencies {
 
 android.testOptions.unitTests.returnDefaultValues = true
 dependencies { testImplementation 'junit:junit:4.13.2' }
+
+// Name APKs <app>-v<version>.apk (e.g. masar-tracker-v1.0.apk) instead of app-release.apk
+android.applicationVariants.all { variant ->
+    variant.outputs.all {
+        outputFileName = "masar-tracker-v${variant.versionName}" + (variant.buildType.name == 'release' ? '' : "-${variant.buildType.name}") + '.apk'
+    }
+}
