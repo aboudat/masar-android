@@ -1,0 +1,48 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.masar.tracker'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.masar.tracker'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../masar-release.jks')
+            storePassword 'masar1234'
+            keyAlias 'masar'
+            keyPassword 'masar1234'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    implementation 'org.osmdroid:osmdroid-android:6.1.20'
+    implementation 'androidx.core:core:1.15.0'
+}
+
+android.testOptions.unitTests.returnDefaultValues = true
+dependencies { testImplementation 'junit:junit:4.13.2' }

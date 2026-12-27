@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#1E6B52</color>
+    <color name="track">#E8462A</color>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/brand</item>
+        <item name="android:colorPrimaryDark">#15503D</item>
+        <item name="android:colorAccent">@color/brand</item>
+        <item name="android:statusBarColor">#15503D</item>
+    </style>
+    <style name="ListTheme" parent="android:Theme.Material.Light.DarkActionBar">
+        <item name="android:colorPrimary">@color/brand</item>
+        <item name="android:colorPrimaryDark">#15503D</item>
+        <item name="android:colorAccent">@color/brand</item>
+    </style>
+</resources>

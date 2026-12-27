@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <org.osmdroid.views.MapView android:id="@+id/map"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <LinearLayout android:id="@+id/topCard"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_margin="10dp" android:padding="12dp" android:orientation="vertical"
+        android:background="@drawable/card" android:elevation="4dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <include android:id="@+id/statDist" layout="@layout/stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <include android:id="@+id/statTime" layout="@layout/stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <include android:id="@+id/statSpeed" layout="@layout/stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <include android:id="@+id/statGain" layout="@layout/stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:id="@+id/gpsDot" android:layout_width="10dp" android:layout_height="10dp" android:background="@drawable/dot" />
+            <TextView android:id="@+id/gpsText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp" android:textSize="13sp" android:textColor="#3C4A45" android:maxLines="2" />
+            <TextView android:id="@+id/profileChip" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/chip" android:paddingStart="12dp" android:paddingEnd="12dp"
+                android:paddingTop="5dp" android:paddingBottom="5dp" android:textSize="13sp" android:textStyle="bold" android:textColor="#1E6B52" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:orientation="horizontal" android:gravity="center_vertical"
+            android:background="@drawable/chip" android:padding="8dp" android:visibility="gone">
+            <ImageView android:id="@+id/navArrow" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav" />
+            <TextView android:id="@+id/navText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp" android:textSize="15sp" android:textStyle="bold" android:textColor="#4A148C" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical" android:layout_marginEnd="10dp" android:orientation="vertical">
+        <ImageButton android:id="@+id/btnMark" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp"
+            android:background="@drawable/fab" android:elevation="4dp" android:padding="12dp" android:scaleType="fitCenter" android:src="@drawable/ic_pin" android:contentDescription="Save waypoint" />
+        <ImageButton android:id="@+id/btnLayers" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp"
+            android:background="@drawable/fab" android:elevation="4dp" android:padding="12dp" android:scaleType="fitCenter" android:src="@drawable/ic_layers" android:contentDescription="Map layers" />
+        <ImageButton android:id="@+id/btnRaw" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp"
+            android:background="@drawable/fab" android:elevation="4dp" android:padding="12dp" android:scaleType="fitCenter" android:src="@drawable/ic_dots" android:contentDescription="Raw GPS points" />
+        <ImageButton android:id="@+id/btnLocate" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp"
+            android:background="@drawable/fab" android:elevation="4dp" android:padding="12dp" android:scaleType="fitCenter" android:src="@drawable/ic_locate" android:contentDescription="My location" />
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginBottom="28dp">
+        <ImageButton android:id="@+id/btnTracks" android:layout_width="52dp" android:layout_height="52dp" android:layout_gravity="start|center_vertical"
+            android:background="@drawable/fab" android:elevation="4dp" android:padding="14dp" android:scaleType="fitCenter" android:src="@drawable/ic_list" android:contentDescription="Saved tracks" />
+        <ImageButton android:id="@+id/btnSettings" android:layout_width="52dp" android:layout_height="52dp" android:layout_gravity="end|center_vertical"
+            android:background="@drawable/fab" android:elevation="4dp" android:padding="14dp" android:scaleType="fitCenter" android:src="@drawable/ic_tune" android:contentDescription="Settings" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageButton android:id="@+id/btnPause" android:layout_width="60dp" android:layout_height="60dp" android:layout_margin="8dp"
+                android:background="@drawable/fab" android:elevation="4dp" android:padding="16dp" android:scaleType="fitCenter" android:src="@drawable/ic_pause" android:contentDescription="Pause" android:visibility="gone" />
+            <ImageButton android:id="@+id/btnRecord" android:layout_width="76dp" android:layout_height="76dp" android:layout_margin="8dp"
+                android:background="@drawable/fab_rec" android:elevation="6dp" android:padding="20dp" android:scaleType="fitCenter" android:src="@drawable/ic_record" android:contentDescription="Record" />
+            <ImageButton android:id="@+id/btnStop" android:layout_width="60dp" android:layout_height="60dp" android:layout_margin="8dp"
+                android:background="@drawable/fab_dark" android:elevation="4dp" android:padding="18dp" android:scaleType="fitCenter" android:src="@drawable/ic_stop" android:contentDescription="Finish" android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>
