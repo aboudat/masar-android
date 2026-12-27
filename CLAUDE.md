@@ -8,7 +8,7 @@ The main use is **off-roading in the sand dunes around Riyadh**, with hiking sec
 - Create `local.properties` with `sdk.dir=<path to Android SDK>` (it is gitignored).
 - Bash: `JAVA_HOME=<jdk> ./gradlew testReleaseUnitTest assembleRelease`
 - Output: `app/build/outputs/apk/release/masar-tracker-vX.Y.apk` (named by app/build.gradle; naming rule is `<app>-v<version>.apk`). Attach it to a GitHub release (APKs aren't committed).
-- Signing: `masar-release.jks` is committed on purpose (alias masar, password masar1234). Builds from any PC then install as updates over each other. Keep the repo private.
+- Signing: `masar-release.jks` is committed on purpose (alias masar, password masar1234). Builds from any PC then install as updates over each other. The repo is public (the owner's choice, 2026-12-27), so treat this key as exposed: replace it before other people install the app or before a store release (a new key means uninstalling once).
 
 ## Layout (app/src/main/java/com/masar/tracker)
 - `TrackProcessor`: the path-cleaning engine.
